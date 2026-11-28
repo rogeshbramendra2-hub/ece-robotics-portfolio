@@ -1,14 +1,15 @@
 # Humanoid Robot
 
 ## Overview
-An ESP32-controlled humanoid robot project using a PCA9685 16-channel PWM servo driver. The mechanical body is planned as five printed assemblies.
+An ESP32-controlled humanoid robot project using a PCA9685 16-channel PWM servo driver and 16 SG90 micro servo motors. The mechanical body is planned as five printed assemblies.
 
 ## Confirmed architecture
 - **Main controller:** ESP32
 - **Servo driver:** PCA9685, 16-channel
 - **Servo count:** 16
+- **Servo model:** SG90
 - **Control link:** I2C between ESP32 and PCA9685
-- **Actuators:** 16 servo motors; exact model and joint assignments to be documented
+- **Actuator interface:** PCA9685 PWM outputs, one channel per servo
 
 ## Hardware inventory
 
@@ -16,8 +17,8 @@ An ESP32-controlled humanoid robot project using a PCA9685 16-channel PWM servo 
 |---|---|
 | ESP32 development board | Confirmed |
 | PCA9685 16-channel PWM driver | Confirmed |
-| Servo motors | 16 confirmed; exact model not yet specified |
-| Servo power supply | Exact voltage/current rating to be confirmed from servo specifications and measured load |
+| SG90 micro servo motors | 16 confirmed |
+| Servo power supply | Must be selected to match the exact SG90 units and the combined load; verify the motor labels/datasheets |
 | 3D-printed body | Five-part structure planned; final STL files and assembly evidence to be added |
 | Sensors / interaction modules | Not yet specified |
 
@@ -29,15 +30,15 @@ ESP32 ----------------------> PCA9685 (16 channels)
                                 |
                       PWM outputs: CH0–CH15
                                 |
-                         16 servo motors
+                         16 x SG90 servos
 
-External, correctly rated servo supply ---> PCA9685 servo power rail
+Separate, correctly rated servo supply ---> PCA9685 servo power rail
 ESP32 ground ------------------------------ common ground (GND)
 ```
 
-The ESP32 communicates with the PCA9685 over I2C. The PCA9685 provides 16 PWM output channels, matching the 16-servo count confirmed for this project.
+The ESP32 communicates with the PCA9685 over I2C. The PCA9685 provides 16 PWM output channels, matching the 16 SG90 servo motors confirmed for this project.
 
-**Power note:** Do not power the servo motors from the ESP32 3.3 V pin. Use a separate regulated servo supply selected from the exact servo voltage specifications and the expected combined current demand. Confirm the supply, wiring, connectors, and board ratings before powering the assembly. Keep the controller and driver grounds common as required by the board design. Do not assume a servo voltage until the exact servo model is known.
+**Power and handling notes:** Do not power the servos from the ESP32 3.3 V pin. Use a separate regulated servo supply selected for the exact SG90 units and their combined current demand. SG90 variants can differ, so check the labels/datasheets before choosing voltage or current ratings. Connect grounds as required by the board design and verify polarity before powering the circuit. Test the mechanism with the robot safely supported and keep moving linkages clear of fingers and loose wires.
 
 ## Wiring details to verify on the actual prototype
 
@@ -53,33 +54,33 @@ ESP32 I2C pins vary by board and firmware configuration. Record the actual SDA/S
 
 ## Servo channel allocation
 
-There are 16 servos and 16 PCA9685 output channels. Fill in the actual body-joint mapping after checking the assembled robot.
+There are 16 SG90 servos and 16 PCA9685 output channels. Fill in the actual body-joint mapping after checking the assembled robot.
 
 | PCA9685 channel | Servo / body joint |
 |---|---|
-| 0 | To be identified |
-| 1 | To be identified |
-| 2 | To be identified |
-| 3 | To be identified |
-| 4 | To be identified |
-| 5 | To be identified |
-| 6 | To be identified |
-| 7 | To be identified |
-| 8 | To be identified |
-| 9 | To be identified |
-| 10 | To be identified |
-| 11 | To be identified |
-| 12 | To be identified |
-| 13 | To be identified |
-| 14 | To be identified |
-| 15 | To be identified |
+| 0 | SG90 #1 — joint to be identified |
+| 1 | SG90 #2 — joint to be identified |
+| 2 | SG90 #3 — joint to be identified |
+| 3 | SG90 #4 — joint to be identified |
+| 4 | SG90 #5 — joint to be identified |
+| 5 | SG90 #6 — joint to be identified |
+| 6 | SG90 #7 — joint to be identified |
+| 7 | SG90 #8 — joint to be identified |
+| 8 | SG90 #9 — joint to be identified |
+| 9 | SG90 #10 — joint to be identified |
+| 10 | SG90 #11 — joint to be identified |
+| 11 | SG90 #12 — joint to be identified |
+| 12 | SG90 #13 — joint to be identified |
+| 13 | SG90 #14 — joint to be identified |
+| 14 | SG90 #15 — joint to be identified |
+| 15 | SG90 #16 — joint to be identified |
 
 ## Firmware
 Add the actual ESP32 source code in `src/`. Document:
 - Board model and development environment
 - PCA9685 library and version
 - I2C SDA/SCL GPIO configuration
-- Servo frequency and calibrated pulse range, based on the selected servo datasheet
+- PWM frequency and calibrated pulse range, based on the exact servo specifications
 - Channel-to-joint mapping for all 16 channels
 - Implemented movement and interaction functions
 
@@ -104,8 +105,7 @@ Record only movements demonstrated by the completed robot. Include the test setu
 
 ## Current documentation gaps
 - Exact ESP32 board variant
-- Exact servo model and rated voltage
-- Servo power supply specifications
+- SG90 unit specifications and servo supply rating
 - Actual SDA/SCL GPIO assignments
 - Confirmed channel-to-joint map
 - Firmware, circuit image, STL files, and test evidence
