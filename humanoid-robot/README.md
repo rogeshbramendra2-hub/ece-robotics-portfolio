@@ -11,6 +11,18 @@ An ESP32-controlled humanoid robot project using a PCA9685 16-channel PWM servo 
 - **Control link:** I2C between ESP32 and PCA9685
 - **Actuator interface:** PCA9685 PWM outputs, one channel per servo
 
+## Planned robot movements and interaction
+The following are planned capabilities, not claims of completed or tested functionality:
+
+1. **Walking** — coordinated leg and body servo sequences.
+2. **Hand movement** — arm and hand gestures.
+3. **Head movement** — head orientation using assigned servo channels.
+4. **Body turning** — coordinated upper-body or waist movement, subject to the final mechanical design.
+5. **Sitting / standing** — controlled posture transitions.
+6. **Talking with voice** — voice output or speech interaction; the audio hardware and software approach are not yet specified.
+
+Each movement will need a confirmed joint/channel map, safe mechanical limits, and gradual motion testing. Walking and posture changes should be tested with the robot supported and supervised until the mechanism is stable.
+
 ## Hardware inventory
 
 | Component | Status / notes |
@@ -20,6 +32,7 @@ An ESP32-controlled humanoid robot project using a PCA9685 16-channel PWM servo 
 | SG90 micro servo motors | 16 confirmed |
 | Servo power supply | Must be selected to match the exact SG90 units and the combined load; verify the motor labels/datasheets |
 | 3D-printed body | Five-part structure planned; final STL files and assembly evidence to be added |
+| Voice/audio module | Not yet specified |
 | Sensors / interaction modules | Not yet specified |
 
 ## System architecture
@@ -34,6 +47,8 @@ ESP32 ----------------------> PCA9685 (16 channels)
 
 Separate, correctly rated servo supply ---> PCA9685 servo power rail
 ESP32 ground ------------------------------ common ground (GND)
+
+Voice/audio hardware and control method: to be selected
 ```
 
 The ESP32 communicates with the PCA9685 over I2C. The PCA9685 provides 16 PWM output channels, matching the 16 SG90 servo motors confirmed for this project.
@@ -49,6 +64,7 @@ The ESP32 communicates with the PCA9685 over I2C. The PCA9685 provides 16 PWM ou
 | ESP32 GND | PCA9685 logic GND |
 | External servo supply | PCA9685 servo power input, within component ratings |
 | Servo supply ground | PCA9685 GND; common ground with ESP32 |
+| Voice/audio module | To be selected and documented |
 
 ESP32 I2C pins vary by board and firmware configuration. Record the actual SDA/SCL GPIO numbers from the project code rather than assuming a pin mapping.
 
@@ -82,7 +98,8 @@ Add the actual ESP32 source code in `src/`. Document:
 - I2C SDA/SCL GPIO configuration
 - PWM frequency and calibrated pulse range, based on the exact servo specifications
 - Channel-to-joint mapping for all 16 channels
-- Implemented movement and interaction functions
+- Movement sequence implementation and safety limits
+- Voice/audio control integration, once selected
 
 ## Mechanical assembly
 Planned five-part structure:
@@ -95,7 +112,7 @@ Planned five-part structure:
 Add the matching STL files, print settings, fasteners, assembly photos, and fit adjustments when available.
 
 ## Testing and results
-Record only movements demonstrated by the completed robot. Include the test setup, observed behaviour, limitations, and safety checks. Do not present planned functions or simulations as physical test results.
+Record each movement only after it has been demonstrated by the completed robot. Include the test setup, observed behaviour, limitations, and safety checks. Do not present planned functions or simulations as physical test results.
 
 ## Project files
 - `src/` — ESP32 firmware
@@ -108,4 +125,5 @@ Record only movements demonstrated by the completed robot. Include the test setu
 - SG90 unit specifications and servo supply rating
 - Actual SDA/SCL GPIO assignments
 - Confirmed channel-to-joint map
+- Voice/audio hardware and interaction method
 - Firmware, circuit image, STL files, and test evidence
