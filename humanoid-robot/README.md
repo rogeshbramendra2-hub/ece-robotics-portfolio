@@ -1,63 +1,95 @@
 # Humanoid Robot
 
 ## Overview
-A humanoid robotics project focused on a 3D-printed mechanical body, actuator control, and embedded-system integration.
+An ESP32-controlled humanoid robot project using a PCA9685 16-channel PWM servo driver for actuator-control expansion. The mechanical body is planned as five printed assemblies.
 
-## Confirmed project detail
+## Confirmed architecture
 - **Main controller:** ESP32
+- **Servo driver:** PCA9685, 16-channel
+- **Control link:** I2C between ESP32 and PCA9685
+- **Actuators:** Servo motors; exact model and quantity to be confirmed from the build
 
-The ESP32 is the main controller declared for this project. Exact firmware features and tested behaviours will be documented after the source code and prototype details are added.
+## Hardware inventory
 
-## Hardware
-
-| Part | Current documentation status |
+| Component | Status / notes |
 |---|---|
-| ESP32 development board | Confirmed as the main controller |
-| Servo driver (PCA9685, 16-channel) | Previously discussed; confirm whether it is present in the final build |
-| Servos (SG90 / MG90S) | Previously discussed options; exact model and quantity to be confirmed |
-| Power supply / regulator | Previously discussed 7.4 V battery and LM2596 buck-converter arrangement; confirm final ratings and wiring before use |
-| 3D-printed body | Separate head, upper body/torso, arms/hands, lower body/pelvis, and legs/feet were discussed as the intended five-part breakdown; final STL files and assembly are still to be added |
-
-**Important:** Components marked “previously discussed” are not being claimed as installed or tested until the actual build is verified. A Raspberry Pi 4/5 was also mentioned in earlier planning, but this README records ESP32 as the main controller based on the current project confirmation.
+| ESP32 development board | Confirmed |
+| PCA9685 16-channel PWM driver | Confirmed |
+| Servo motors | Used with the driver; exact model and count to be confirmed |
+| Servo power supply | Exact voltage/current rating to be confirmed from the selected servos |
+| 3D-printed body | Five-part structure planned; final STL files and assembly evidence to be added |
+| Sensors / interaction modules | Not yet specified |
 
 ## System architecture
-Current high-level architecture:
 
 ```text
-ESP32 (main controller)
-        |
-        +---- Actuator control interface (to be confirmed)
-        |
-        +---- Sensors / interaction modules (to be confirmed)
-        |
-        +---- Power system (to be confirmed)
+          I2C (SDA, SCL)
+ESP32 ----------------------> PCA9685
+                                |
+                       PWM servo outputs
+                                |
+                         Servo motors
+
+External servo power supply ---> PCA9685 servo power rail
+ESP32 ground ------------------- common ground (GND)
 ```
 
-If the final build uses a PCA9685 board, document its I2C wiring and servo-channel allocation after checking the actual circuit. Do not connect servo power directly to the ESP32 3.3 V pin.
+The ESP32 communicates with the PCA9685 over I2C. The PCA9685 generates the servo-control PWM signals. Servo motors should use a suitable external supply sized for the motors; do not power the servos from the ESP32 3.3 V pin. Connect grounds together and verify the board's power-terminal labels and voltage requirements before wiring. Do not assume a servo voltage until the exact servo model is known.
+
+## Wiring details to verify on the actual prototype
+
+| Signal | Connection |
+|---|---|
+| ESP32 SDA | PCA9685 SDA |
+| ESP32 SCL | PCA9685 SCL |
+| ESP32 GND | PCA9685 logic GND |
+| External supply positive | PCA9685 servo V+ terminal, within servo/board ratings |
+| External supply negative | PCA9685 GND; common ground with ESP32 |
+
+ESP32 I2C pins can vary by board and firmware configuration. Record the actual SDA/SCL GPIO numbers used in the project code rather than assuming a pin mapping.
+
+## Servo channel allocation
+Create a channel map after confirming the robot's actual servo layout. Example template:
+
+| PCA9685 channel | Body joint / movement | Servo model |
+|---|---|---|
+| 0 | To be assigned | To be confirmed |
+| 1 | To be assigned | To be confirmed |
+| 2 | To be assigned | To be confirmed |
+| 3–15 | To be assigned as needed | To be confirmed |
 
 ## Firmware
-Add the actual ESP32 source code here. Record:
-- Board selection and development environment
-- Libraries and versions
-- GPIO / I2C pin mapping
-- Servo channel mapping, if applicable
-- Implemented movement or interaction functions
+Add the actual ESP32 source code in `src/`. Document:
+- Board model and development environment
+- PCA9685 library and version
+- I2C SDA/SCL GPIO configuration
+- Servo frequency and calibrated pulse range, based on the selected servos
+- Channel-to-joint mapping
+- Implemented movement and interaction functions
 
 ## Mechanical assembly
-Planned documentation structure:
+Planned five-part structure:
 1. Head assembly
 2. Upper body / torso
 3. Arms and hands
 4. Lower body / pelvis
 5. Legs and feet
 
-Add the matching STL files, assembly photos, and print settings when available.
+Add the matching STL files, print settings, fasteners, assembly photos, and any fit adjustments when available.
 
 ## Testing and results
-Record only functions demonstrated by the completed robot. Include test setup, observed behaviour, and limitations. Do not present planned features or simulations as physical test results.
+Record only movements demonstrated by the completed robot. Include the test setup, observed behaviour, limitations, and safety checks. Do not present planned functions or simulations as physical test results.
 
-## Files to add
+## Project files
 - `src/` — ESP32 firmware
-- `hardware/` — verified circuit diagram, pin map, and bill of materials
+- `hardware/` — verified wiring diagram, pin map, and bill of materials
 - `docs/` — assembly and technical documentation
 - `media/` — prototype photos and demonstration video
+
+## Current documentation gaps
+- Exact ESP32 board variant
+- Servo models and total servo count
+- Actual SDA/SCL GPIO assignments
+- Servo power supply specifications
+- Confirmed PCA9685 channel mapping
+- Firmware, circuit image, STL files, and test evidence
