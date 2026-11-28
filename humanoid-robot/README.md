@@ -1,10 +1,10 @@
 # Humanoid Robot
 
 ## Overview
-A Raspberry Pi-controlled humanoid robot project using a PCA9685 16-channel PWM servo driver and 16 SG90 micro servo motors. The exact Raspberry Pi model is to be confirmed. The mechanical body is planned as five printed assemblies.
+A Raspberry Pi 5-controlled humanoid robot project using a PCA9685 16-channel PWM servo driver and 16 SG90 micro servo motors. The mechanical body is planned as five printed assemblies.
 
 ## Confirmed architecture
-- **Main controller:** Raspberry Pi (exact model to be confirmed)
+- **Main controller:** Raspberry Pi 5
 - **Servo driver:** PCA9685, 16-channel
 - **Servo count:** 16
 - **Servo model:** SG90
@@ -27,7 +27,7 @@ Each movement will need a confirmed joint/channel map, safe mechanical limits, a
 
 | Component | Status / notes |
 |---|---|
-| Raspberry Pi | Confirmed as controller; exact model to be specified |
+| Raspberry Pi 5 | Confirmed as main controller |
 | PCA9685 16-channel PWM driver | Confirmed |
 | SG90 micro servo motors | 16 confirmed |
 | Servo power supply | Must be selected to match the exact SG90 units and the combined load; verify the motor labels/datasheets |
@@ -66,7 +66,7 @@ The Raspberry Pi communicates with the PCA9685 over I2C. The PCA9685 provides 16
 | Servo supply ground | PCA9685 GND; common ground with Raspberry Pi |
 | Voice/audio module | To be selected and documented |
 
-Raspberry Pi model and I2C configuration determine the exact header pins and setup. Record the actual model, I2C bus configuration, and wiring from the prototype rather than assuming a pin mapping.
+The controller is Raspberry Pi 5. It has a standard 40-pin GPIO header; confirm the enabled I2C interface and the actual SDA/SCL connections on the prototype before finalising the wiring diagram. Raspberry Pi GPIO uses 3.3 V logic and is not 5 V tolerant. See the [official Raspberry Pi GPIO documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio-and-the-40-pin-header).
 
 ## Servo channel allocation
 
@@ -93,7 +93,7 @@ There are 16 SG90 servos and 16 PCA9685 output channels. Fill in the actual body
 
 ## Software
 Add the actual Raspberry Pi control program in `src/`. Document:
-- Exact Raspberry Pi model and operating system
+- Raspberry Pi OS version and software environment
 - Programming language and runtime version
 - PCA9685 library and version
 - I2C bus configuration and wiring
@@ -122,7 +122,7 @@ Record each movement only after it has been demonstrated by the completed robot.
 - `media/` — prototype photos and demonstration video
 
 ## Current documentation gaps
-- Exact Raspberry Pi model and operating system
+- Raspberry Pi OS version and software environment
 - SG90 unit specifications and servo supply rating
 - I2C bus configuration and verified wiring
 - Confirmed channel-to-joint map
